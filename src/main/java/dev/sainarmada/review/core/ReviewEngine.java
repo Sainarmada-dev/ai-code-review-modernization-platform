@@ -134,6 +134,18 @@ public final class ReviewEngine {
             if(select.equals("Runtime.getRuntime().exec"))
                 add(node,"SEC-003",Severity.MEDIUM,"security","Process execution requires input validation review.",
                     "Avoid shell interpretation, allowlist commands and arguments; do not pass untrusted input.");
+            if ((select.endsWith(".executeQuery") || select.endsWith(".executeUpdate") || select.endsWith(".execute"))
+                && !node.getArguments().isEmpty() && node.getArguments().getFirst().getKind()==Tree.Kind.PLUS)
+                add(node,"SEC-004",Severity.HIGH,"security","Potential SQL construction with string concatenation.",
+                    "Use a parameterized PreparedStatement; test inputs containing punctuation.");
+            if ((select.equals("Cipher.getInstance") || select.equals("javax.crypto.Cipher.getInstance"))
+                && !node.getArguments().isEmpty() && node.getArguments().getFirst() instanceof LiteralTree lit
+                && lit.getValue() instanceof String algo && algo.toUpperCase(Locale.ROOT).contains("/ECB/"))
+                add(node,"SEC-005",Severity.HIGH,"security","Potential insecure ECB cipher mode.",
+                    "Review authenticated encryption requirements and use a suitable AEAD mode.");
+            if (select.equals("Thread.currentThread().getId"))
+                add(node,"JAVA21-003",Severity.LOW,"modernization","Deprecated Thread.getId() call.",
+                    "For a Java 21 target, consider Thread.threadId() and verify thread identity behavior.");
             return super.visitMethodInvocation(node,p);
         }
     }
