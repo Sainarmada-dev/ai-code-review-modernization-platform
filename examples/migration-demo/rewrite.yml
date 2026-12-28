@@ -1,0 +1,13 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: dev.sainarmada.Java21Baseline
+displayName: Upgrade the Maven Java baseline and thread identity API
+description: Updates the Maven release property and migrates the demonstrated deprecated Thread.getId API to Java 21.
+recipeList:
+  - org.openrewrite.maven.ChangePropertyValue:
+      key: maven.compiler.release
+      newValue: "21"
+      addIfMissing: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: java.lang.Thread getId()
+      newMethodName: threadId

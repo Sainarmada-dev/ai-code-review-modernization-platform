@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Review Studio</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">J</span><div><div class="brandname">Java Review Studio</div><div class="caption">Code review &amp; modernization</div></div></div><span class="local">● Local workspace</span></header>
+<main>
+<section class="headline"><div><p class="eyebrow">JAVA 21 REVIEW</p><h1>Review code with confidence.</h1><p class="muted">Find potential defects, security concerns and migration opportunities before you merge.</p></div><button id="demo" class="secondary">Load example</button></section>
+<div class="workspace">
+<section class="panel editor">
+<div class="section-title"><h2>Source input</h2><span id="file-count" class="muted">1 file</span></div>
+<label class="label" for="filename">Filename</label><input id="filename" value="Demo.java" maxlength="512">
+<label class="label" for="source">Java source</label><textarea id="source" spellcheck="false" placeholder="Paste Java source here…"></textarea>
+<div class="upload"><label for="upload">Select Java files</label><input type="file" id="upload" accept=".java" multiple><span id="upload-names" class="muted"></span></div>
+<label class="toggle"><input type="checkbox" id="ai"> Request optional local AI remediation</label>
+<p class="hint">Source remains in this local service. Only rule metadata is sent to Ollama when AI is enabled.</p>
+<button id="scan" class="primary">Run code review <span aria-hidden="true">→</span></button>
+<p id="error" role="alert"></p>
+</section>
+<section class="results">
+<div class="summary panel">
+<div class="section-title"><h2>Review summary</h2><span id="gate" class="status">Not reviewed</span></div>
+<div class="metrics"><div><label>Files</label><strong id="files">—</strong></div><div><label>Findings</label><strong id="total">—</strong></div><div><label>High severity</label><strong id="high" class="danger">—</strong></div><div><label>Parse errors</label><strong id="parse">—</strong></div></div>
+</div>
+<section class="panel findings"><div class="section-title"><h2>Findings</h2><button id="export" class="secondary" disabled>Export JSON</button></div>
+<div class="toolbar"><label for="filter">Severity</label><select id="filter"><option value="ALL">All</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>INFO</option></select><span id="result-count" class="muted" aria-live="polite"></span></div>
+<div id="findings" class="empty">Run a review to see findings and source locations.</div>
+</section>
+<section class="panel"><div class="section-title"><h2>Remediation plan</h2><span class="muted">Prioritized by severity</span></div><div id="plan" class="empty">Recommended actions appear here.</div></section>
+<section class="panel"><div class="section-title"><h2>AI advisory</h2><span id="ai-status" class="status">Not requested</span></div><div id="advisory" class="empty">Optional, unverified model guidance.</div></section>
+</section>
+</div>
+<footer>Local analysis only · Static findings require technical review · No source changes are applied</footer>
+</main></body></html>
